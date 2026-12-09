@@ -7,7 +7,7 @@ const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&am
 $('nick').textContent = '@' + (DATA.nick || 'Ğ·Ğ°ĞºĞ°Ğ·Ñ‡Ğ¸Ğº');
 $('zakaz').textContent = 'Ğ—Ğ°ĞºĞ°Ğ· â„–' + (DATA.nomer || '') + ' Â· ' + (DATA.nisha || '');
 $('badge').textContent = DATA.badge || 'Ğ”ĞµĞ¼Ğ¾ Ğ¿Ğ¾Ğ´ Ğ²Ğ°Ñˆ Ğ·Ğ°ĞºĞ°Ğ·';
-$('h1').textContent = DATA.x1 || 'Ğ”ĞµĞ¼Ğ¾-Ğ²Ğ°Ñ€Ğ¸Ğ°Ğ½Ñ‚ Ğ¿Ğ¾Ğ´ Ğ²Ğ°ÑˆÑƒ Ğ·Ğ°Ğ´Ğ°Ñ‡Ñƒ';
+$('h1').textContent = DATA.h1 || 'Ğ”ĞµĞ¼Ğ¾-Ğ²Ğ°Ñ€Ğ¸Ğ°Ğ½Ñ‚ Ğ¿Ğ¾Ğ´ Ğ²Ğ°ÑˆÑƒ Ğ·Ğ°Ğ´Ğ°Ñ‡Ñƒ';
 $('lead').textContent = DATA.lead || '';
 
 if (DATA.avatar) { $('ava').innerHTML = '<img src="' + esc(DATA.avatar) + '" alt="">'; }
@@ -16,89 +16,34 @@ else { $('ava').textContent = (DATA.nick || '?').slice(0, 1).toUpperCase(); }
 $('slides').innerHTML = (DATA.slides || []).map(s =>
   '<figure class="slide"><span class="kicker">' + esc(s.kicker || DATA.nomer) + '</span>' +
   '<h3>' + esc(s.title || '') + '</h3><div class="rule"></div>' +
-  (s.sub ? '<p class="sub">' + esc(cœİXŠH
-È	ÏÜ‰Èˆ	ÉÊH
-Âˆ	Ï[‰È
-È
-Ë˜[]È×JK›X\
-ˆOˆ	ÏO‰È
-È\ØÊŠH
-È	ÏÛO‰ÊKš›Ú[Š	ÉÊH
-È	Ïİ[‰È
-Âˆ	ÏšYØØ\[ÛˆÛ\ÜÏH˜Ø\‰È
-È\ØÊË˜Ø\	ÉÊH
-È	È0­È4/ô`4.4/4-t`t/4,4.´-t`ÙšYØØ\[ÛÙšYİ\™O‰ÂŠKš›Ú[Š	ÉÊNÂ‚˜ÛÛœİHUKœÛßNÂ‰
-	ÜÛ	ÊKš[›™\’SBˆ	Ï]ˆÛ\ÜÏHœÛZXY]ˆÛ\ÜÏH˜]˜H‰È
-È\ØÊ
-UK›šXÚÈ	ÏÉÊKœÛXÙJJKÕ\\Ø\ÙJ
-JH
-È	ÏÙ]‰È
-Âˆ	Ï]‰È
-È\ØÊUK›šXÚÈ	ÉÊH
-È	ÏØÜ[´-4-t/4/‹t/4,4.´-t`‹4/t-H4/ô`ô,t.ô.4.´,4a´.4cÏÜÜ[Ù]Ù]‰È
-Âˆ	Ï]ˆÛ\ÜÏHœÛ\H‰È
-È\ØÊœH	ÉÊH
-È	ÏÙ]‰È
-Âˆ	Ï]ˆÛ\ÜÏH›ÜÚ[ˆÜ[ˆÛ\ÜÏH™š[ˆİ[OHÚY‰È
-È
-œH
-H
-È	ÉHÜÜ[Ü[‰È
-È\ØÊ˜H	ÉÊH
-È	ÏÜÜ[‰È
-È
-œH
-H
-È	ÉOØÙ]‰È
-Âˆ	Ï]ˆÛ\ÜÏH›ÜÜ[ˆÛ\ÜÏH™š[ˆİ[OHÚY‰È
-È
-œˆ
-H
-È	ÉHÜÜ[Ü[‰È
-È\ØÊ˜ˆ	ÉÊH
-È	ÏÜÜ[‰È
-È
-œˆ
-H
-È	ÉOØÙ]‰È
-Âˆ	Ï]ˆÛ\ÜÏHœÛ[Y]H‰È
-È\ØÊ›İ\È	ÉÊH
-È	È0­È	È
-È\ØÊ™^\È	ÉÊH
-È	ÏÙ]‰È
-Âˆ	Ï]ÛˆÛ\ÜÏHœÛXˆˆ\OH˜]Ûˆ´'ô`4/´,ô/´.ô/´`t/´,´,4`´cØ]Û‰ÎÂ‚˜ÛÛœİÈHUK˜Û\ßNÂ‰
-	ØÛ\Ü˜\	ÊKš[›™\’SBˆ
-Ë]HÈ	ÏšYİ\™HÛ\ÜÏH˜Û\šYÈ]ˆÛ\ÜÏH˜Û\Ûİ™\ˆÜ[ˆÛ\ÜÏHšÚXÚÙ\ˆ´&´.ô.4/È0­È	È
-È\ØÊË™\ˆ	ÉÊH
-È	ÏÜÜ[‰È
-Âˆ	ÏÏ‰È
-È\ØÊË]JH
-È	ÏÚÏ]ˆÛ\ÜÏHœ[HÙ]‰È
-Âˆ
-ËœİXˆÈ	ÏÛ\ÜÏHœİXˆ‰È
-È\ØÊËœİXŠH
-È	ÏÜ‰Èˆ	ÉÊH
-Âˆ	Ï[‰È
-È
-Ë˜[]È×JK›X\
-ˆOˆ	ÏO‰È
-È\ØÊŠH
-È	ÏÛO‰ÊKš›Ú[Š	ÉÊH
-È	Ïİ[Ù]‰È
-Âˆ	ÏšYØØ\[Û´'´,t.ô/´-´.´,4.´.ô.4/ô,0­ÈNŒMÙšYØØ\[ÛÙšYİ\™O‰Èˆ	ÉÊH
-Âˆ	Ï]Û\ÜÏH›]]Yˆİ[OH›X\™Ú[ŒL‰È
-È\ØÊËœİXˆ	ÉÊH
-È	ÏÜ[Û\ÜÏH˜ÛX[ˆ‰È
-Âˆ
-Ë˜[]ÈÉô&´,4-4`H8 %4,´/´/ô`4/´`K4.´/´`´/´`4bô.H4-ô,4-4,4c´`ˆ4aô,4bt-H4,´`t-t,ô/‹‰Ëˆ	ô&´,4-4`ˆ8 %4`´`4.4b4,4,ô,4/t,4ct.´p4,4/t-K4,t-t-È4`´-tp4/4.4/t/´,‹‰Ëˆ	ô&´,4-4`È8 %0ªô/t,4/ô.4b4.4`´-K4/ô/´.´,4-´`È4/t,4,´,4b4-t/4/ô`4.4/4-t`4-p®Ë‰×JK›X\
-ˆOˆ	ÏO‰È
-È\ØÊŠH
-È	ÏÛO‰ÊKš›Ú[Š	ÉÊH
-Âˆ	Ïİ[Ù]‰ÎÂ‚‰
-	ÛY\ŞXXÉÊKš[›™\’SH
-UK›Y\ŞXXÈ×JK›X\
-HOˆ	ÏO‰È
-È\ØÊJH
-È	ÏÛO‰ÊKš›Ú[Š	ÉÊNÂ‰
-	ØİIÊKš™YˆHUKÈ	ÚÎ‹Ëİ›YKĞ\\”İÜšÌNMÍ	ÎÂ‰
-	Û›İIÊK^ÛÛ[HÑUK˜Ù[˜KUKœÜ›ÚËUK››İWK™š[\Š›ÛÛX[ŠKš›Ú[Š	È0­È	ÊNÂ
+  (s.sub ? '<p class="sub">' + esc(s.sub) + '</p>' : '') +
+  '<ul>' + (s.bullets || []).map(b => '<li>' + esc(b) + '</li>').join('') + '</ul>' +
+  '<figcaption class="cap">' + esc(s.cap || '') + ' Â· Ğ¿Ñ€Ğ¸Ğ¼ĞµÑ€-Ğ¼Ğ°ĞºĞµÑ‚</figcaption></figure>'
+).join('');
+
+const p = DATA.poll || {};
+$('poll').innerHTML =
+  '<div class="poll-head"><div class="ava">' + esc((DATA.nick || '?').slice(0, 1).toUpperCase()) + '</div>' +
+  '<div><b>' + esc(DATA.nick || '') + '</b><span>Ğ´ĞµĞ¼Ğ¾-Ğ¼Ğ°ĞºĞµÑ‚, Ğ½Ğµ Ğ¿ÑƒĞ±Ğ»Ğ¸ĞºĞ°Ñ†Ğ¸Ñ</span></div></div>' +
+  '<div class="poll-q">' + esc(p.q || '') + '</div>' +
+  '<div class="opt win"><span class="fill" style="width:' + (p.pa || 0) + '%"></span><span>' + esc(p.a || '') + '</span><b>' + (p.pa || 0) + '%</b></div>' +
+  '<div class="opt"><span class="fill" style="width:' + (p.pb || 0) + '%"></span><span>' + esc(p.b || '') + '</span><b>' + (p.pb || 0) + '%</b></div>' +
+  '<div class="poll-meta">' + esc(p.votes || '') + ' Â· ' + esc(p.days || '') + '</div>' +
+  '<button class="poll-btn" type="button">ĞŸÑ€Ğ¾Ğ³Ğ¾Ğ»Ğ¾ÑĞ¾Ğ²Ğ°Ñ‚ÑŒ</button>';
+
+const c = DATA.clip || {};
+$('clipwrap').innerHTML =
+  (c.title ? '<figure class="clipfig"><div class="clipcover"><span class="kicker">ĞšĞ»Ğ¸Ğ¿ Â· ' + esc(c.dur || '') + '</span>' +
+    '<h3>' + esc(c.title) + '</h3><div class="rule"></div>' +
+    (c.sub ? '<p class="sub">' + esc(c.sub) + '</p>' : '') +
+    '<ul>' + (c.bullets || []).map(b => '<li>' + esc(b) + '</li>').join('') + '</ul></div>' +
+    '<figcaption>ĞĞ±Ğ»Ğ¾Ğ¶ĞºĞ° ĞºĞ»Ğ¸Ğ¿Ğ° Â· 9:16</figcaption></figure>' : '') +
+  '<div><p class="muted" style="margin:0 0 10px">' + esc(c.sub || '') + '</p><ul class="clean">' +
+  (c.bullets || ['ĞšĞ°Ğ´Ñ€ 1 â€” Ğ²Ğ¾Ğ¿Ñ€Ğ¾Ñ, ĞºĞ¾Ñ‚Ğ¾Ñ€Ñ‹Ğ¹ Ğ·Ğ°Ğ´Ğ°ÑÑ‚ Ñ‡Ğ°Ñ‰Ğµ Ğ²ÑĞµĞ³Ğ¾.',
+                'ĞšĞ°Ğ´Ñ€ 2 â€” Ñ‚Ñ€Ğ¸ ÑˆĞ°Ğ³Ğ° Ğ½Ğ° ÑĞºÑ€Ğ°Ğ½Ğµ, Ğ±ĞµĞ· Ñ‚ĞµÑ€Ğ¼Ğ¸Ğ½Ğ¾Ğ².',
+                'ĞšĞ°Ğ´Ñ€ 3 â€” Â«Ğ½Ğ°Ğ¿Ğ¸ÑˆĞ¸Ñ‚Ğµ, Ğ¿Ğ¾ĞºĞ°Ğ¶Ñƒ Ğ½Ğ° Ğ²Ğ°ÑˆĞµĞ¼ Ğ¿Ñ€Ğ¸Ğ¼ĞµÑ€ĞµÂ».']).map(b => '<li>' + esc(b) + '</li>').join('') +
+  '</ul></div>';
+
+$('mesyac').innerHTML = (DATA.mesyac || []).map(m => '<li>' + esc(m) + '</li>').join('');
+$('cta').href = DATA.tg || 'https://t.me/ArturStork1974';
+$('note').textContent = [DATA.cena, DATA.srok, DATA.note].filter(Boolean).join(' Â· ');
