@@ -1,1 +1,128 @@
-PLACEHOLDER
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Фильтр заказов: прототип — как я отбираю, черновику и считаю деньги</title>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Unbounded:wght@400;700;800&family=Montserrat:wght@400;600;700&display=swap');
+:root{--ink:#0A122D;--ink2:#111D40;--pink:#FF4D8D;--pink-soft:rgba(255,77,141,.16);--text:#F5F7FF;--muted:#A8B2CD;--line:rgba(255,255,255,.12);--card:#132149;--green:#3ED598;--amber:#FFC857;--red:#FF6B6B}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ink);color:var(--text);font:17px/1.6 Montserrat,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+.wrap{max-width:780px;margin:0 auto;padding:0 18px 60px}
+header{background:linear-gradient(160deg,#0A122D,#111D40 55%,#1B2A57);padding:30px 0 28px;border-bottom:3px solid var(--pink)}
+header .wrap{padding-bottom:0}
+.badge{display:inline-block;background:var(--pink-soft);color:#FFB3CE;border:1px solid rgba(255,77,141,.45);font-size:12px;letter-spacing:.06em;text-transform:uppercase;padding:5px 11px;border-radius:999px;font-weight:600}
+h1{font-family:Unbounded,Montserrat,sans-serif;font-size:29px;margin:18px 0 10px;letter-spacing:-.02em;font-weight:800;line-height:1.16}
+.lead{margin:0;color:#C7CFE4;font-size:16px}
+h2{font-size:20px;margin:34px 0 12px;letter-spacing:-.01em;font-family:Unbounded,Montserrat,sans-serif}
+.muted{color:var(--muted);font-size:14px}
+.funnel{display:grid;gap:9px;margin:16px 0}
+.fstep{display:flex;align-items:center;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px}
+.fstep b{font-family:Unbounded;font-size:20px;min-width:64px}
+.fstep span{color:#C7CFE4;font-size:14.5px}
+.fstep.out b{color:var(--muted)}
+.fstep.hit{border-color:rgba(255,77,141,.55);background:linear-gradient(90deg,rgba(255,77,141,.14),var(--card))}
+.fstep.hit b{color:#FFB3CE}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:15px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:13px;text-transform:uppercase;letter-spacing:.05em}
+.pill{display:inline-block;padding:3px 9px;border-radius:999px;font-size:12.5px;font-weight:600}
+.pill.yes{background:rgba(62,213,152,.16);color:#8BE9C4;border:1px solid rgba(62,213,152,.4)}
+.pill.no{background:rgba(255,107,107,.14);color:#FFA8A8;border:1px solid rgba(255,107,107,.4)}
+.pill.warn{background:rgba(255,200,87,.14);color:#FFDD9E;border:1px solid rgba(255,200,87,.4)}
+ul{padding-left:20px}
+.draft{background:rgba(0,0,0,.28);border:1px solid var(--line);border-radius:14px;padding:18px 20px;font-size:15px;line-height:1.65}
+.draft .lbl{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.06em;display:block;margin-bottom:6px}
+.note{background:rgba(62,213,152,.08);border:1px solid rgba(62,213,152,.3);border-radius:14px;padding:16px 18px;margin:18px 0}
+.note.bad{background:rgba(255,107,107,.07);border-color:rgba(255,107,107,.3)}
+.kv{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}
+.kv div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.kv b{display:block;font-family:Unbounded;font-size:24px;margin-bottom:2px}
+.kv span{color:var(--muted);font-size:13.5px}
+footer{margin-top:40px;padding-top:20px;border-top:1px solid var(--line);color:var(--muted);font-size:13.5px}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<span class="badge">прототип · живой фильтр</span>
+<h1>Как отбираются заказы на фриланс-бирже</h1>
+<p class="lead">Не «найти всё», а фильтр → черновик → учёт → согласование. Ниже — прототип на настоящих данных: реальная лента, реальные правила, реальные дыры фильтра и честный учёт в деньгах вместо «сколько откликов отправлено».</p>
+</div></header>
+<div class="wrap">
+
+<h2>1. Воронка отбора</h2>
+<p class="muted">Снимок ленты FL.ru за один день: 98 заказов в выдаче. Дальше — несколько жёстких шагов, каждый со своим основанием.</p>
+<div class="funnel">
+  <div class="fstep out"><b>98</b><span>все заказы в ленте — RSS + карточки, включая вакансии менеджеров и «нужен человек в команду»</span></div>
+  <div class="fstep out"><b>−45</b><span>отсечено как не наш стек: дизайн игр, 1С, iOS, ПИР, юр. услуги, вакансии</span></div>
+  <div class="fstep out"><b>2</b><span>прямое попадание в стек: SMM, чат-боты, автопостинг, контент-завод</span></div>
+  <div class="fstep hit"><b>1</b><span>наша ниша, но не SMM — на согласование: продвижение сайта психолога</span></div>
+</div>
+<div class="note bad">
+<b>Честно о дырах фильтра.</b> Из 45 отсеянных 6–7 — наши, просто формулировка не совпала со словарём: «Лендинг для сбора информации», «Верстка главной страницы WordPress по макету Figma», «Парсинг сайта», «Доработка Python-скрипта», «Ошибки HTML, CSS и оптимизация загрузки». Словарь ловит <i>тему</i>, а не <i>умение</i>. Это не баг, а предел словарного фильтра — и он чинится не расширением списка слов, а вторым контуром: краткий пересказ заказа → модель решает, наш ли стек.
+</div>
+
+<h2>2. Критерии отбора</h2>
+<table>
+<tr><th>Критерий</th><th>Правило</th><th>Статус</th></tr>
+<tr><td>Стек</td><td>мои компетенции: SMM, чат-боты, лендинги, вёрстка, автопостинг</td><td><span class="pill warn">словарь</span></td></tr>
+<tr><td>Бюджет</td><td>минимум — не ниже 15 000 ₽, «по договоренности» — уточняю в отклике</td><td><span class="pill yes">работает</span></td></tr>
+<tr><td>Слова-собаки</td><td>«срочно», «опыт от 10 лет», «ищем в команду», «напишите в личку»</td><td><span class="pill yes">работает</span></td></tr>
+<tr><td>Совместимость</td><td>заказчик берёт только оба этапа сразу (вёрстка + 1С) — отказ</td><td><span class="pill yes">работает</span></td></tr>
+<tr><td>Лимит откликов</td><td>счётчик пакета проверяется <b>до</b> каждого платного отклика</td><td><span class="pill yes">работает</span></td></tr>
+<tr><td>Дубли</td><td>не откликаться на заказ повторно, пометка в состоянии</td><td><span class="pill yes">работает</span></td></tr>
+<tr><td>Смысловой разбор</td><td>понимание задачи без совпадения слов</td><td><span class="pill no">нет</span></td></tr>
+</table>
+
+<h2>3. Черновик отклика</h2>
+<p class="muted">Готовый текст с моим тоном, ценой и сроком — на согласование. Отправляю сам, после «Да».</p>
+<div class="draft">
+<span class="lbl">Шаблон</span>
+<b>По вашей задаче «{название}»:</b> беру {что именно делаю}. {Один абзац про опыт по этой теме, без «мы лучшие».} Срок — {N} дней, стоимость — {сумма} ₽. {Отдельной строкой — ссылка на релевантный пример.} Если бюджет другой — обсудим.
+</div>
+<div class="kv">
+  <div><b>14</b><span>откликов отправлено за 5 дней</span></div>
+  <div><b>0</b><span>ответов от заказчиков</span></div>
+  <div><b>0 ₽</b><span>заработано через биржу</span></div>
+  <div><b>25</b><span>платных откликов в запасе — не тронуто</span></div>
+</div>
+<div class="note">
+<b>Вот ради этого весь разговор.</b> «Отправлено 14 откликов» — это метрика, которая всегда выглядит хорошо и всегда ничего не значит. Правильная метрика — <b>рубли в час по типам заказов</b>: 14 откликов → 0 ответов → 0 ₽. Значит либо профиль и тон отклика не тот, либо цены и сроки хуже рынка, либо мы берёмся не за те заказы. Учёт в деньгах показывает это сразу, а учёт в откликах — никогда.
+</div>
+
+<h2>4. Учёт: не отклики, а деньги</h2>
+<table>
+<tr><th>Тип заказа</th><th>Откликов</th><th>Ответов</th><th>₽</th><th>₽/час</th></tr>
+<tr><td>Чат-боты, автопостинг</td><td>6</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>SMM-ведение</td><td>4</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>Лендинги, вёрстка</td><td>3</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>Прочее / смежное</td><td>1</td><td>0</td><td>0</td><td>0</td></tr>
+</table>
+<p class="muted">Пока все строки нулевые — это не «фильтр плохой», а «ещё рано судить». Но нули по деньгам заставляют смотреть на конверсию по типам, а не на общий счётчик.</p>
+
+<h2>5. Цикл «проверка → правка → проверка»</h2>
+<ul>
+  <li><b>Проверка:</b> правила фильтра прогоняются на реальной ленте, а не на примерах.</li>
+  <li><b>Правка:</b> каждое пропущенное попадание и каждый отклик без ответа — это запись в журнал разборов.</li>
+  <li><b>Повтор:</b> правило переписывается и на следующем дне проверяется снова.</li>
+</ul>
+<div class="note">
+<b>Независимый контур.</b> То, что не проверено, не засчитывается как выполненное. Отклик считается отправленным только если он виден на странице заказа как «Ваш отклик» — не потому, что я так решил, а потому, что это подтверждено на стороне биржи.
+</div>
+
+<h2>Что здесь можно улучшить</h2>
+<ul>
+  <li>Словарный фильтр → смысловой разбор заказа: модель плюс ручная проверка спорных.</li>
+  <li>Нет записи «почему отказали» по каждому пропуску — нужен разбор в конце недели.</li>
+  <li>Тон откликов не адаптируется под тип заказчика — а разные бюджеты требуют разной подачи.</li>
+  <li>Учёт в рублях появится после первых ответов; сейчас нули честные, но не показательные.</li>
+</ul>
+
+<footer>
+Прототип на реальных данных FL.ru, снимок ленты за 14 декабря 2026. Демонстрация: это описание работающей логики, не коммерческое предложение и не счёт. Автор — @ArturStork1974.
+</footer>
+</div>
+</body>
+</html>
